@@ -824,3 +824,8 @@ a.card:focus-visible {
     gap: 0.15rem;
   }
 }
+
+/* banner "scrivimi" dentro una sezione (es. collaborazioni nella pagina ricerca): niente margine negativo */
+.block-body .cta {
+  margin: 0 0 1rem;
+}

@@ -3,7 +3,6 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 const LINKS = [
   { to: "/ricerca", label: "ricerca" },
   { to: "/data-journalism", label: "data journalism" },
-  { to: "/consulenza", label: "consulenza" },
   { to: "/about", label: "about" },
   { to: "/contatti", label: "contatti" },
 ];

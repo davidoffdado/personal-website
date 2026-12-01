@@ -4,17 +4,13 @@ import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import DataJournalism from "./pages/DataJournalism";
 import Ricerca from "./pages/Ricerca";
-import Consulenza from "./pages/Consulenza";
 import ConsulenzaInterzero from "./pages/ConsulenzaInterzero";
 import ConsulenzaCoopservice from "./pages/ConsulenzaCoopservice";
 import ConsulenzaBandaUltraLarga from "./pages/ConsulenzaBandaUltraLarga";
 import ConsulenzaSuperspreader from "./pages/ConsulenzaSuperspreader";
 import ConsulenzaCarceri from "./pages/ConsulenzaCarceri";
-import ConsulenzaPowerBI from "./pages/ConsulenzaPowerBI";
-import ConsulenzaControlloGestione from "./pages/ConsulenzaControlloGestione";
-import ConsulenzaPmi from "./pages/ConsulenzaPmi";
-import ConsulenzaStatistica from "./pages/ConsulenzaStatistica";
-import Projects from "./pages/Projects";
+// le pagine Consulenza, ConsulenzaPowerBI, ConsulenzaControlloGestione, ConsulenzaPmi e ConsulenzaStatistica
+// restano in src/pages ma sono fuori dal sito dal 2026-12-01: per rimetterle basta riaggiungere import e rotte
 import About from "./pages/About";
 import Contatti from "./pages/Contatti";
 import "./styles/global.css";
@@ -30,18 +26,19 @@ function App() {
         <Route path="/ricerca" element={<Ricerca />} />
         {/* vecchio indirizzo della pagina ricerca */}
         <Route path="/universita" element={<Navigate to="/ricerca" replace />} />
+        <Route path="/ricerca/superspreader" element={<ConsulenzaSuperspreader />} />
+        <Route path="/ricerca/banda-ultra-larga" element={<ConsulenzaBandaUltraLarga />} />
         <Route path="/data-journalism" element={<DataJournalism />} />
-        <Route path="/consulenza" element={<Consulenza />} />
-        <Route path="/consulenza/interzero" element={<ConsulenzaInterzero />} />
-        <Route path="/consulenza/coopservice" element={<ConsulenzaCoopservice />} />
-        <Route path="/consulenza/banda-ultra-larga" element={<ConsulenzaBandaUltraLarga />} />
-        <Route path="/consulenza/superspreader" element={<ConsulenzaSuperspreader />} />
-        <Route path="/consulenza/carceri" element={<ConsulenzaCarceri />} />
-        <Route path="/consulenza/power-bi" element={<ConsulenzaPowerBI />} />
-        <Route path="/consulenza/controllo-di-gestione" element={<ConsulenzaControlloGestione />} />
-        <Route path="/consulenza/pmi" element={<ConsulenzaPmi />} />
-        <Route path="/consulenza/analisi-statistiche" element={<ConsulenzaStatistica />} />
-        <Route path="/progetti" element={<Projects />} />
+        <Route path="/data-journalism/carceri" element={<ConsulenzaCarceri />} />
+        <Route path="/data-journalism/interzero" element={<ConsulenzaInterzero />} />
+        <Route path="/data-journalism/coopservice" element={<ConsulenzaCoopservice />} />
+        {/* vecchi indirizzi della sezione consulenza, tolta il 2026-12-01 */}
+        <Route path="/consulenza/superspreader" element={<Navigate to="/ricerca/superspreader" replace />} />
+        <Route path="/consulenza/banda-ultra-larga" element={<Navigate to="/ricerca/banda-ultra-larga" replace />} />
+        <Route path="/consulenza/carceri" element={<Navigate to="/data-journalism/carceri" replace />} />
+        <Route path="/consulenza/interzero" element={<Navigate to="/data-journalism/interzero" replace />} />
+        <Route path="/consulenza/coopservice" element={<Navigate to="/data-journalism/coopservice" replace />} />
+        <Route path="/consulenza/*" element={<Navigate to="/ricerca" replace />} />
         <Route path="/about" element={<About />} />
         <Route path="/contatti" element={<Contatti />} />
       </Routes>

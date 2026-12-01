@@ -66,7 +66,7 @@ export default function ConsulenzaCarceri() {
   return (
     <div className="page-content">
       <p className="section-label">
-        <Link to="/consulenza">consulenza</Link>
+        <Link to="/data-journalism">data journalism</Link>
       </p>
 
       <div className="case-study">
@@ -88,8 +88,8 @@ export default function ConsulenzaCarceri() {
           applica a prezzi, bandi, annunci o qualsiasi fonte da tenere sotto controllo.
         </p>
 
-        <Cta subject="Raccolta e automazione dei dati">
-          Hai dei dati da raccogliere o aggiornare in automatico?
+        <Cta topic="dj">
+          Lavori in una redazione e hai dei dati da raccontare?
         </Cta>
 
         <div className="case-stats">

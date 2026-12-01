@@ -23,7 +23,7 @@ export default function ConsulenzaSuperspreader() {
   return (
     <div className="page-content">
       <p className="section-label">
-        <Link to="/consulenza">consulenza</Link>
+        <Link to="/ricerca">ricerca</Link>
       </p>
 
       <div className="case-study">
@@ -45,8 +45,8 @@ export default function ConsulenzaSuperspreader() {
           previsivo, dal rischio di credito alla domanda di un prodotto.
         </p>
 
-        <Cta subject="Consulenza statistica">
-          Ti serve un modello statistico o un parere su uno che usi già?
+        <Cta topic="ricerca">
+          Lavori a un progetto di ricerca su temi simili?
         </Cta>
 
         <div className="case-stats">

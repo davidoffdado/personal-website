@@ -23,7 +23,7 @@ export default function ConsulenzaBandaUltraLarga() {
   return (
     <div className="page-content">
       <p className="section-label">
-        <Link to="/consulenza">consulenza</Link>
+        <Link to="/ricerca">ricerca</Link>
       </p>
 
       <div className="case-study">
@@ -45,8 +45,8 @@ export default function ConsulenzaBandaUltraLarga() {
           cantieri, e i ritardi non nascono ovunque nello stesso punto.
         </p>
 
-        <Cta subject="Analisi dei dati">
-          Hai dei dati e vuoi capire cosa raccontano?
+        <Cta topic="ricerca">
+          Lavori a un progetto di ricerca su temi simili?
         </Cta>
 
         <div className="case-stats">
@@ -96,8 +96,7 @@ export default function ConsulenzaBandaUltraLarga() {
 
         <p className="case-note">
           I dati sono pubblici. I grafici di questa pagina sono rielaborazioni fatte per il sito a
-          partire dal dataset del progetto. Con gli stessi dati ho costruito anche
-          una <Link to="/consulenza/power-bi">dashboard Power BI</Link>.
+          partire dal dataset del progetto.
         </p>
 
       </div>

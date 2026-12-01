@@ -24,17 +24,13 @@ function About() {
           </p> */}
           <p>
             Sono uno statistico e un data journalist. Frequento il dottorato in Quantitative
-            Methods in Economics all'Università di Macerata, scrivo per Il Sole 24 Ore e curo
-            la newsletter{" "}
-            <a href="https://alea.news" target="_blank" rel="noopener noreferrer">
-              àlea
-            </a>.
+            Methods in Economics all'Università di Macerata e scrivo per Il Sole 24 Ore.
           </p>
           <p>
-            Come consulente lavoro con aziende, redazioni, centri di ricerca e altri enti che
-            hanno dei dati e una domanda a cui rispondere. Seguo l'intero ciclo del dato, dalla
-            raccolta e pulizia fino all'analisi, consegnando i risultati nella forma più utile:
-            un modello statistico, una dashboard, un report o un articolo.
+            Oltre alla ricerca e al giornalismo, posso collaborare con aziende, centri di ricerca e
+            altri enti che hanno dei dati e una domanda a cui rispondere. Seguo l'intero ciclo del dato,
+            dalla raccolta e pulizia fino all'analisi, consegnando i risultati nella forma più
+            utile: un modello statistico, un report o un articolo.
           </p>
           <p>
             Tra i miei lavori da data journalist c'è uno scraper che aggiorna ogni giorno, in automatico, i dati

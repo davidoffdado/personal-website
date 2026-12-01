@@ -20,7 +20,7 @@ export default function ConsulenzaCoopservice() {
   return (
     <div className="page-content">
       <p className="section-label">
-        <Link to="/consulenza">consulenza</Link>
+        <Link to="/data-journalism">data journalism</Link>
       </p>
 
       <div className="case-study">
@@ -44,8 +44,8 @@ export default function ConsulenzaCoopservice() {
           incendi, a livello sia regionale sia provinciale.
         </p>
 
-        <Cta subject="Analisi e report">
-          Ti serve un'analisi dei dati per un report o per la comunicazione?
+        <Cta subject="Dati per la comunicazione">
+          Ti servono dei dati per un comunicato stampa o un report?
         </Cta>
 
         {/* Key stats */}

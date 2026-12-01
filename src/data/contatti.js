@@ -1,11 +1,11 @@
 export const EMAIL = "davidruffini98@gmail.com";
 
 // i tre temi della pagina contatti; lo stesso oggetto della mail si usa nei banner "scrivimi"
-// di ricerca, data journalism e consulenza
+// di ricerca, data journalism e analisi statistiche (per aziende ed enti, dalla pagina ricerca)
 export const TOPICS = {
   ricerca: {
     title: "Statistica e ricerca",
-    desc: "Analisi dei dati per progetti di ricerca, supporto metodologico e didattica.",
+    desc: "Collaborazioni su progetti di ricerca, analisi dei dati, articoli scritti a più mani e didattica.",
     subject: "Collaborazione: statistica e ricerca",
     works: "/ricerca",
     worksLabel: "vedi la ricerca",
@@ -17,11 +17,11 @@ export const TOPICS = {
     works: "/data-journalism",
     worksLabel: "vedi i lavori",
   },
-  consulenza: {
-    title: "Consulenza",
-    desc: "Analisi statistiche, raccolta e pulizia dei dati, automazioni e formazione.",
-    subject: "Collaborazione: consulenza",
-    works: "/consulenza",
+  statistica: {
+    title: "Analisi statistiche",
+    desc: "Per aziende ed enti: modelli, previsioni e analisi dei dati, dalla raccolta all'interpretazione.",
+    subject: "Collaborazione: analisi statistiche",
+    works: "/ricerca",
     worksLabel: "vedi i lavori",
   },
 };

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { featuredWorks } from "../data/featured-works";
 import { articles, fromArticle } from "../data/articles";
+import { casiDi, fromCaso } from "../data/consulenza";
 import EmbedCard from "../components/EmbedCard";
 import Cta from "../components/Cta";
 import Rows from "../components/Rows";
@@ -28,8 +29,7 @@ export default function DataJournalism() {
         </p>
         <p>
           Posso realizzare articoli basati sui dati, supportare le redazioni nell'analisi o creare
-          visualizzazioni interattive e progetti di visual journalism, come quelli che pubblico
-          su <a href="https://alea.news" target="_blank" rel="noopener noreferrer">àlea</a>.
+          visualizzazioni interattive e progetti di visual journalism.
         </p>
       </div>
       <Cta topic="dj">Lavori in una redazione e hai dei dati da raccontare?</Cta>
@@ -45,6 +45,13 @@ export default function DataJournalism() {
               <EmbedCard key={w.id} work={w} />
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="block">
+        <p className="section-label">progetti e comunicati</p>
+        <div className="block-body">
+          <Rows items={casiDi("dj").map(fromCaso)} />
         </div>
       </section>
 

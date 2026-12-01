@@ -1,8 +1,10 @@
-// casi studio, nell'ordine in cui compaiono: la home mostra i primi 4
+// casi studio, nell'ordine in cui compaiono
+// area = pagina in cui compaiono ("ricerca" o "dj"); senza area il caso è nascosto (la sezione consulenza è stata tolta il 2026-12-01)
 // kind = etichetta breve per la colonna di destra delle righe
 export const consulenza = [
   {
-    to: "/consulenza/carceri",
+    to: "/data-journalism/carceri",
+    area: "dj",
     client: "Progetto personale",
     title: "Le carceri italiane, monitorate ogni giorno in automatico",
     dek: "Scraper in R che ogni giorno raccoglie i dati di tutti i 190 istituti penitenziari, calcola il sovraffollamento e aggiorna una pagina interattiva, automatizzato con GitHub Actions.",
@@ -20,16 +22,18 @@ export const consulenza = [
     kind: "cruscotto per PMI",
   },
   {
-    to: "/consulenza/interzero",
+    to: "/data-journalism/interzero",
+    area: "dj",
     client: "Interzero",
     title: "Rifiuti aziendali in Europa: un'analisi su vent'anni di dati",
     dek: "Raccolta ed elaborazione di dati Eurostat sulla produzione di rifiuti aziendali nei paesi UE nel periodo 2004–2022, sintetizzati in report e comunicato stampa, realizzati per Interzero tramite l'agenzia SEC Newgate.",
     year: "2025",
     type: "raccolta dati, analisi statistica, report",
-    kind: "analisi e report",
+    kind: "dati per comunicato stampa",
   },
   {
-    to: "/consulenza/superspreader",
+    to: "/ricerca/superspreader",
+    area: "ricerca",
     client: "Tesi magistrale",
     title: "Superspreader: quali parametri contano davvero in un modello statistico?",
     dek: "Modello SIR esteso con 30 sistemi di equazioni differenziali per tenere conto dell'eterogeneità dei contatti, valutato con un'analisi di sensibilità globale basata sugli indici di Sobol.",
@@ -47,7 +51,8 @@ export const consulenza = [
     kind: "dashboard Power BI",
   },
   {
-    to: "/consulenza/banda-ultra-larga",
+    to: "/ricerca/banda-ultra-larga",
+    area: "ricerca",
     client: "UnivPM",
     title: "Banda ultra larga: a che punto sono i cantieri, regione per regione",
     dek: "Dataset costruito dalle relazioni ministeriali sul Piano Banda Ultra Larga, indice composito di Wroclaw sulle tre fasi del lavoro, clustering e modelli a effetti misti, durante l'assegno di ricerca all'Università Politecnica delle Marche.",
@@ -56,15 +61,18 @@ export const consulenza = [
     kind: "indicatori e clustering",
   },
   {
-    to: "/consulenza/coopservice",
+    to: "/data-journalism/coopservice",
+    area: "dj",
     client: "Coopservice",
     title: "Sicurezza in Italia: furti, rapine e incendi negli esercizi commerciali, 2019-2023",
     dek: "Analisi di dati ISTAT e dei Vigili del Fuoco su furti, rapine e incendi negli esercizi commerciali italiani, con confronto tra il 2019 e il 2023, realizzata per l'Istituto di Vigilanza Coopservice tramite l'agenzia SEC Newgate.",
     year: "2025",
     type: "raccolta dati, analisi statistica, report",
-    kind: "analisi e report",
+    kind: "dati per comunicato stampa",
   },
 ];
 
 // una voce di consulenza nel formato di <Rows>: anno | titolo | tipo
+export const casiDi = (area) => consulenza.filter((c) => c.area === area);
+
 export const fromCaso = (c) => ({ to: c.to, title: c.title, date: c.year, outlet: c.kind });
