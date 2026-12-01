@@ -3,7 +3,7 @@ import Cta from "../components/Cta";
 import Rows from "../components/Rows";
 
 const dottorato = [
-  ["programma", "Quantitative Methods in Economics"],
+  ["programma", "Quantitative methods in Economics"],
   ["curriculum", "Mathematical, Statistical and Econometric Methods"],
   ["ateneo", "Università di Macerata, da novembre 2026"],
   ["temi di ricerca", "misture di distribuzioni, statistica bayesiana, teoria dei valori estremi, disuguaglianze di reddito"],
@@ -20,7 +20,7 @@ export default function Ricerca() {
       <h1 className="page-title">Ricerca</h1>
       <div className="intro">
         <p>
-          Sono dottorando in Quantitative Methods in Economics all'Università di Macerata, nel
+          Sono dottorando in Quantitative methods in Economics all'Università di Macerata, nel
           curriculum Mathematical, Statistical and Econometric Methods. Prima del dottorato sono
           stato assegnista di ricerca all'Università Politecnica delle Marche.
         </p>

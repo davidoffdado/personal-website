@@ -24,7 +24,7 @@ function About() {
           </p> */}
           <p>
             Sono uno statistico e un data journalist. Frequento il dottorato in Quantitative
-            Methods in Economics all'Università di Macerata e scrivo per Il Sole 24 Ore.
+            methods in Economics all'Università di Macerata e scrivo per Il Sole 24 Ore.
           </p>
           <p>
             Oltre alla ricerca e al giornalismo, posso collaborare con aziende, centri di ricerca e

@@ -4,7 +4,7 @@ import { casiDi, fromCaso } from "../data/consulenza";
 import Rows from "../components/Rows";
 
 const SECTIONS = [
-  { to: "/ricerca", title: "Ricerca", desc: "Dottorando in Quantitative Methods in Economics, Macerata." },
+  { to: "/ricerca", title: "Ricerca", desc: "Dottorando in Quantitative methods in Economics, Macerata." },
   { to: "/data-journalism", title: "Data journalism", desc: "Articoli, grafici interattivi e progetti di visual journalism." },
 ];
 
@@ -17,7 +17,7 @@ export default function Home() {
       <header className="hero">
         <h1>Ciao, sono David. Lavoro con i <mark>dati</mark>.</h1>
         <p>
-          Statistico e data journalist. Frequento il dottorato in Quantitative Methods in Economics
+          Statistico e data journalist. Frequento il dottorato in Quantitative methods in Economics
           all'Università di Macerata e scrivo principalmente per <span className="nowrap">Il Sole 24 Ore</span>.
         </p>
       </header>
