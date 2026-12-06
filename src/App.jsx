@@ -22,7 +22,10 @@ import "./styles/global.css";
 function App() {
   // a ogni cambio di pagina si riparte dall'alto
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  // (tra graffe: nei browser recenti scrollTo restituisce una Promise e React andrebbe in errore)
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <div className="layout">

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { articles } from "../data/articles";
+import { casiDi } from "../data/consulenza";
 import Items from "../components/Items";
 import Contact from "../components/Contact";
 
@@ -11,8 +12,17 @@ const years = [...new Set(articles.map(yearOf))];
 export default function DataJournalism() {
   return (
     <>
-      <p className="lede">Tutti i miei articoli, dal più recente.</p>
+      <p className="lede">Tutti i miei articoli e progetti di data journalism, dal più recente.</p>
       <p><Link to="/data-journalism/in-evidenza">guarda i lavori in evidenza</Link></p>
+      <h2 className="label">progetti</h2>
+      <div className="items">
+        {casiDi("dj").map((c) => (
+          <a key={c.title} className="item" href={c.url} target="_blank" rel="noopener noreferrer">
+            <span className="item-title">{c.title}</span>
+            <span className="item-meta">{c.client}, {c.year}</span>
+          </a>
+        ))}
+      </div>
       {years.map((y) => (
         <section key={y}>
           <h2 className="label">{y}</h2>
