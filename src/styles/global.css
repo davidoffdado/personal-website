@@ -1,125 +1,137 @@
-/* stile "F7": bianco e nero squadrato, Bricolage Grotesque per i titoli e Geist per il testo.
-   lo stile precedente (EB Garamond) è salvato nel tag git stile-editoriale-v1,
-   quello ancora prima (card con ombra e hover verde) nel tag stile-card-v1 */
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400;500&display=swap');
+/* stile "G" (dal 2026-12-06): nome e menu fissi a sinistra, font di sistema a 14px, evidenziazione nera.
+   gli stili precedenti sono nei tag git stile-f7-v1 (bianco e nero con Bricolage e Geist),
+   stile-editoriale-v1 (EB Garamond) e stile-card-v1 (card con ombra e hover verde).
+   la bozza B (colonna stretta) è in Desktop/In corso/bozze-sito */
 
 :root {
   --ink: #111;
-  --muted: #6a6862;
+  --muted: #777;
+  --font: -apple-system, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --line: 1.5px solid var(--ink);
   --thin: 1px solid var(--ink);
-  --wrap: 1000px;
-  --title-font: "Bricolage Grotesque", sans-serif;
 }
-
-/* ===== RESET ===== */
 
 html, body, #root {
   margin: 0;
   padding: 0;
-  width: 100%;
-  font-family: "Geist", sans-serif;
-  background-color: white;
+  background: #fff;
   color: var(--ink);
-  line-height: 1.5;
-  scroll-behavior: smooth;
+  font: 14px/1.6 var(--font);
   -webkit-font-smoothing: antialiased;
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
+img { display: block; max-width: 100%; }
+p { margin: 0 0 1em; }
 
-img {
-  display: block;
-  max-width: 100%;
-}
-
-/* link: sottolineatura a riposo, blocco nero all'hover (come "dati" nel titolo della home) */
+/* link: sottolineati, all'hover blocco nero */
 a {
   color: inherit;
   text-underline-offset: 3px;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
+a:hover, a:focus-visible { background: var(--ink); color: #fff; text-decoration: none; }
 
-a:hover,
-a:focus-visible {
+/* ===== IMPAGINAZIONE: colonna a sinistra + contenuto ===== */
+
+.layout {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 4rem;
+  width: calc(100% - 48px);
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.side {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  padding: 3rem 0;
+}
+.side-name { display: block; font-weight: 700; text-decoration: none; }
+.side-name:hover { background: none; color: var(--ink); }
+.side-who { color: var(--muted); margin-bottom: 2rem; }
+.side-nav a {
+  display: table;
+  text-decoration: none;
+  color: var(--muted);
+  padding: .1rem .2rem;
+  margin-left: -.2rem;
+}
+.side-nav a.active { background: var(--ink); color: #fff; }
+.side-nav a:hover { color: #fff; }
+.side-mail { margin-top: 2rem; font-size: 12px; color: var(--muted); }
+
+.main { padding: 3rem 0 5rem; max-width: 540px; min-width: 0; }
+
+/* ===== PEZZI COMUNI ===== */
+
+.lede { margin-bottom: 2rem; }
+.label { font-size: 14px; font-weight: 400; color: var(--muted); margin: 3em 0 .75em; }
+.label + .label { margin-top: 0; }
+.more { margin-top: 1rem; }
+.note { color: var(--muted); font-size: 12px; margin: .5em 0 0; }
+.photo { width: 110px; margin-bottom: 1.5rem; }
+
+/* articoli: titolo, sotto testata e data; all'hover si annerisce il titolo */
+.item { display: block; text-decoration: none; margin-bottom: .9em; }
+.item:hover, .item:focus-visible { background: none; color: inherit; }
+.item-title { display: inline; }
+.item:hover .item-title, .item:focus-visible .item-title {
   background: var(--ink);
   color: #fff;
-  text-decoration: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.item-meta { display: block; color: var(--muted); font-size: 12px; }
+
+/* ===== IN EVIDENZA: griglia 2x2 più larga della colonna del testo ===== */
+
+.ev-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3em 2em;
+  margin-top: 2.5rem;
+  width: min(840px, calc(100vw - 322px), calc(50vw + 222px));
+}
+.ev-cell { min-width: 0; }
+.ev-cell .item { min-height: 3.4em; margin-bottom: .75em; }
+.ev-cell iframe { display: block; width: 100%; border: 0; }
+
+.carceri-chart { position: relative; }
+.carceri-chart svg { display: block; width: 100%; height: auto; overflow: visible; font-size: 11px; }
+.chart-tip {
+  position: absolute;
+  pointer-events: none;
+  background: #fff;
+  border: 1px solid var(--ink);
+  padding: .3em .5em;
+  font-size: 12px;
+  white-space: nowrap;
 }
 
-/* ===== APP WRAPPER ===== */
+/* ===== MOBILE: la colonna di sinistra va in cima ===== */
 
-.app {
-  min-height: 100vh;
-  min-height: 100svh; /* su mobile: altezza visibile, con la barra del browser */
-  display: flex;
-  flex-direction: column;
-  background: white;
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; gap: 0; width: calc(100% - 40px); }
+  .side { position: static; padding: 2rem 0 0; }
+  .side-who { margin-bottom: 1rem; }
+  .side-nav { display: flex; flex-wrap: wrap; gap: 0 .8rem; }
+  .side-nav a { display: inline-block; }
+  .side-mail { display: none; }
+  .main { padding-top: 2rem; max-width: none; }
+  .ev-grid { grid-template-columns: 1fr; width: auto; }
+  .ev-cell .item { min-height: 0; }
 }
 
-.wrap,
-.page-content,
-.home,
-.top,
-.footer {
-  width: calc(100% - 32px);
-  max-width: var(--wrap);
-  margin-left: auto;
-  margin-right: auto;
-}
+/* ===================================================================
+   pagine non più linkate (casi studio, spiegazione delle carceri):
+   regole dello stile F7, con il font e le dimensioni nuove
+   =================================================================== */
 
-.page-content,
-.home {
-  padding: 3rem 0 5rem;
-}
-
-/* ===== INTESTAZIONE ===== */
-
-.top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem 2rem;
-  flex-wrap: wrap;
-  padding: 1.5rem 0 1.25rem;
-  border-bottom: var(--line);
-}
-
-.top-name {
-  font: 700 1.35rem/1 var(--title-font);
-  letter-spacing: -0.02em;
-  text-decoration: none;
-}
-
-.top nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  font-size: 0.95rem;
-}
-
-.top nav a {
-  text-decoration: none;
-  padding: 0 0.15rem;
-}
-
-.top nav a.active {
-  background: var(--ink);
-  color: #fff;
-}
-
-/* in home il nome è già nel titolo: resta solo il menu */
-.top--home {
-  border-bottom: 0;
-  justify-content: flex-end;
-}
-
-.top--home .top-name {
-  display: none;
-}
+.page-content { padding: 0; }
 
 /* ===== PEZZI COMUNI ===== */
 
@@ -130,7 +142,7 @@ a:focus-visible {
   color: #fff;
   padding: 0.35rem 0.5rem;
   margin: 0;
-  font: 500 0.8rem/1 "Geist", sans-serif;
+  font: 500 0.8rem/1 var(--font);
 }
 
 .section-label a {
@@ -146,7 +158,7 @@ a:focus-visible {
 }
 
 .page-title {
-  font: 700 clamp(2.2rem, 6vw, 3.8rem)/1 var(--title-font);
+  font: 700 1.3rem/1.2 var(--font);
   letter-spacing: -0.035em;
   margin: 0 0 1.25rem;
 }
@@ -177,7 +189,7 @@ a:focus-visible {
 
 .cta p {
   margin: 0;
-  font: 600 1.3rem/1.2 var(--title-font);
+  font: 600 1.3rem/1.2 var(--font);
 }
 
 .cta a {
@@ -215,7 +227,7 @@ a:focus-visible {
 }
 
 .card h3 {
-  font: 700 1.25rem/1.15 var(--title-font);
+  font: 700 1.25rem/1.15 var(--font);
   letter-spacing: -0.01em;
   margin: 0 0 0.5rem;
 }
@@ -255,7 +267,7 @@ a:focus-visible {
 }
 
 .row-title {
-  font: 600 1.1rem/1.25 var(--title-font);
+  font: 600 1.1rem/1.25 var(--font);
 }
 
 /* all'hover si annerisce solo il titolo, non tutta la riga */
@@ -310,59 +322,6 @@ a:focus-visible {
   margin: 0;
 }
 
-/* ===== HOME ===== */
-
-.hero h1 {
-  font: 700 clamp(2.6rem, 8vw, 5.5rem)/0.95 var(--title-font);
-  letter-spacing: -0.035em;
-  margin: 0 0 1.5rem;
-}
-
-.hero mark {
-  background: var(--ink);
-  color: #fff;
-  padding: 0 0.08em;
-}
-
-.hero p {
-  font-size: 1.25rem;
-  margin: 0 0 3.5rem;
-  color: #333;
-}
-
-a.card:hover,
-a.card:focus-visible {
-  background: var(--ink);
-  color: #fff;
-}
-
-/* schede testuali "articoli" / "àlea" */
-.tabs {
-  display: flex;
-  gap: 1.5rem;
-  padding: 1rem 0 0.4rem;
-}
-
-.tab {
-  background: none;
-  border: 0;
-  padding: 0 0 0.2rem;
-  cursor: pointer;
-  font: 600 1.15rem/1 var(--title-font);
-  color: var(--muted);
-}
-
-.tab[aria-selected="true"] {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 6px;
-}
-
-.tab:hover {
-  color: var(--ink);
-}
-
 /* ===== DATA JOURNALISM ===== */
 
 .featured {
@@ -404,7 +363,7 @@ a.card:focus-visible {
 }
 
 .embed-card-title {
-  font: 600 1.05rem/1.25 var(--title-font);
+  font: 600 1.05rem/1.25 var(--font);
   margin: 0;
 }
 
@@ -447,7 +406,7 @@ a.card:focus-visible {
 }
 
 .filters button {
-  font: 500 0.85rem/1 "Geist", sans-serif;
+  font: 500 0.85rem/1 var(--font);
   padding: 0.4rem 0.6rem;
   background: #fff;
   color: var(--ink);
@@ -462,100 +421,11 @@ a.card:focus-visible {
 }
 
 .year {
-  font: 700 1.6rem/1 var(--title-font);
+  font: 700 1.6rem/1 var(--font);
   letter-spacing: -0.02em;
   padding: 1.75rem 0 0.5rem;
   margin: 0;
   border-bottom: var(--line);
-}
-
-/* ===== ABOUT ===== */
-
-.about {
-  display: grid;
-  grid-template-columns: 1fr 220px;
-  gap: 3rem;
-  align-items: start;
-  margin-bottom: 3.5rem;
-}
-
-/* senza foto: una colonna sola */
-.about--single {
-  grid-template-columns: 1fr;
-}
-
-.about p {
-  font-size: 1.15rem;
-  margin: 0 0 1rem;
-  max-width: 36em;
-}
-
-.about-photo {
-  margin: 0;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  border: var(--line);
-}
-
-.about-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.about-links {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  margin-top: 1.5rem;
-}
-
-.about-links a {
-  border: var(--line);
-  padding: 0.45rem 0.75rem;
-  text-decoration: none;
-  font-size: 0.95rem;
-}
-
-/* collaborazioni: fascia di loghi divisa da filetti */
-.logos {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  border-bottom: var(--line);
-}
-
-.logos a {
-  display: grid;
-  place-items: center;
-  height: 100px;
-  padding: 1rem;
-}
-
-.logos a + a {
-  border-left: var(--line);
-}
-
-.logos img {
-  height: auto;
-  filter: brightness(0);
-}
-
-/* all'hover il riquadro diventa nero e il logo bianco */
-.logos a:hover img,
-.logos a:focus-visible img {
-  filter: brightness(0) invert(1);
-}
-
-/* ===== CONTATTI ===== */
-
-.mail {
-  display: inline-block;
-  font: 700 clamp(1.6rem, 5.5vw, 3.4rem)/1.05 var(--title-font);
-  letter-spacing: -0.03em;
-  text-decoration: none;
-  padding: 0 0.08em;
-  margin-bottom: 3rem;
-  overflow-wrap: anywhere;
 }
 
 /* ===== CASE STUDY (consulenza) ===== */
@@ -568,7 +438,7 @@ a.card:focus-visible {
 }
 
 .case-title {
-  font: 700 clamp(1.9rem, 5vw, 3rem)/1.05 var(--title-font);
+  font: 700 1.3rem/1.2 var(--font);
   letter-spacing: -0.03em;
   margin: 0 0 1.25rem;
   max-width: 900px;
@@ -622,7 +492,7 @@ a.card:focus-visible {
 }
 
 .stat-value {
-  font: 700 2.4rem/1 var(--title-font);
+  font: 700 1.6rem/1 var(--font);
   letter-spacing: -0.03em;
 }
 
@@ -692,7 +562,7 @@ a.card:focus-visible {
 }
 
 .press-title {
-  font: 600 1.05rem/1.3 var(--title-font);
+  font: 600 1.05rem/1.3 var(--font);
 }
 
 .press-card:hover .press-title {
@@ -728,7 +598,7 @@ a.card:focus-visible {
 }
 
 .project-card h3 {
-  font: 600 1.1rem/1.25 var(--title-font);
+  font: 600 1.1rem/1.25 var(--font);
   margin: 0 0 0.25rem;
 }
 
@@ -744,88 +614,12 @@ a.card:focus-visible {
   font-size: 0.9rem;
 }
 
-/* ===== FOOTER ===== */
-
-.footer {
-  margin-top: auto; /* spinge il footer in fondo alla finestra */
-  padding: 1.25rem 0 2rem;
-  border-top: var(--line);
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  font-size: 0.9rem;
-}
-
-.footer nav {
-  display: flex;
-  gap: 1.25rem;
-  flex-wrap: wrap;
-}
-
-/* ===== MOBILE ===== */
-
 @media (max-width: 760px) {
-  .page-content,
-  .home {
-    padding: 2rem 0 4rem;
-  }
-
-  .cards,
-  .case-stats {
-    grid-template-columns: 1fr;
-  }
-
-  .card + .card,
-  .case-stat + .case-stat {
-    border-left: 0;
-    border-top: var(--line);
-  }
-
-  /* una sotto l'altra, senza filetti laterali: il testo si allinea al resto della pagina */
-  .card,
-  .case-stat {
-    padding-left: 0;
-    padding-right: 0;
-  }
-
-  .about {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .about-photo {
-    order: -1;
-    width: 160px;
-  }
-
-  .logos {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .logos a + a {
-    border-left: 0;
-  }
-
-  .logos a:nth-child(even) {
-    border-left: var(--line);
-  }
-
-  .logos a:nth-child(n + 3) {
-    border-top: var(--line);
-  }
+  .case-stats { grid-template-columns: 1fr; }
+  .case-stat + .case-stat { border-left: 0; border-top: var(--line); }
+  .case-stat { padding-left: 0; padding-right: 0; }
 }
-
 @media (max-width: 640px) {
-  .rows > *,
-  .kv > div,
-  .press-card {
-    grid-template-columns: 1fr;
-    gap: 0.15rem;
-  }
+  .rows > *, .kv > div, .press-card { grid-template-columns: 1fr; gap: 0.15rem; }
 }
-
-/* banner "scrivimi" dentro una sezione (es. collaborazioni nella pagina ricerca): niente margine negativo */
-.block-body .cta {
-  margin: 0 0 1rem;
-}
+.block-body .cta { margin: 0 0 1rem; }

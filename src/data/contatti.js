@@ -26,5 +26,8 @@ export const TOPICS = {
   },
 };
 
+// oggetto generico, usato quando non c'è un tema (dal 2026-12-06 i banner e i contatti sono generali)
+export const SUBJECT = "Dal tuo sito";
+
 export const mailto = (topic) =>
-  `mailto:${EMAIL}?subject=${encodeURIComponent(TOPICS[topic].subject)}`;
+  `mailto:${EMAIL}?subject=${encodeURIComponent(TOPICS[topic]?.subject ?? SUBJECT)}`;

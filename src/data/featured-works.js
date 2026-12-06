@@ -1,6 +1,9 @@
+// headline e meta: titolo e riga sotto nella pagina "in evidenza" (dal 2026-12-06); url, se c'è, vince su link
 export const featuredWorks = [
   {
     id: "main",
+    headline: "Le carceri italiane, monitorate ogni giorno in automatico",
+    meta: "Progetto personale · aggiornato ogni giorno",
     size: "lg",
     title: "Progetto personale & Il Sole 24 Ore • updating daily",
     subtitle: "Scraper automatico per il monitoraggio del sovraffollamento carcerario italiano",
@@ -9,6 +12,9 @@ export const featuredWorks = [
   },
   {
     id: "a",
+    headline: "Sono davvero i \"worst of worst\"?",
+    meta: "Il Sole 24 Ore · 21.01.2026",
+    url: "https://www.infodata.ilsole24ore.com/2026/01/21/operazione-metro-surge-quando-i-numeri-smentiscono-la-retorica/",
     size: "sm",
     title: "Il Sole 24 Ore • 21.01.2026",
     subtitle: "",
@@ -17,6 +23,8 @@ export const featuredWorks = [
   },
   {
     id: "b",
+    headline: "Elezioni regionali nelle Marche 2025",
+    meta: "Progetto personale · 30.09.2025",
     size: "sm",
     title: "Progetto personale • 30.09.2025",
     subtitle: "",
@@ -25,6 +33,8 @@ export const featuredWorks = [
   },
   {
     id: "c",
+    headline: "La strategia israeliana dei double tap nella Striscia di Gaza",
+    meta: "Wired Italia · 20.09.2025",
     size: "sm",
     title: "Wired Italia • 20.09.2025",
     subtitle: "",

@@ -216,7 +216,7 @@ export const articles = [
   cover: "https://images.pexels.com/photos/19544066/pexels-photo-19544066.jpeg"
   },
   {
-  title: "La strategia israealiana dei double tap nella Striscia di Gaza",
+  title: "La strategia israeliana dei double tap nella Striscia di Gaza",
   dek: "La mappa degli attacchi che hanno colpito i soccorritori",
   role: "Data Journalist",
   year: 2024,

@@ -3,7 +3,10 @@
 // kind = etichetta breve per la colonna di destra delle righe
 export const consulenza = [
   {
+    // dal 2026-12-06 il link porta direttamente al progetto (url vince su to):
+    // la pagina di spiegazione /data-journalism/carceri resta nel sito ma non è più linkata
     to: "/data-journalism/carceri",
+    url: "https://www.davidruffini.com/stato-delle-carceri/",
     area: "dj",
     client: "Progetto personale",
     title: "Le carceri italiane, monitorate ogni giorno in automatico",
@@ -75,4 +78,7 @@ export const consulenza = [
 // una voce di consulenza nel formato di <Rows>: anno | titolo | tipo
 export const casiDi = (area) => consulenza.filter((c) => c.area === area);
 
-export const fromCaso = (c) => ({ to: c.to, title: c.title, date: c.year, outlet: c.kind });
+export const fromCaso = (c) =>
+  c.url
+    ? { url: c.url, title: c.title, date: c.year, outlet: c.kind }
+    : { to: c.to, title: c.title, date: c.year, outlet: c.kind };
