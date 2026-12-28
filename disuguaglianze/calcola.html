@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><script>if(location.hostname==="davidoffdado.github.io")location.replace("https://www.davidruffini.com/disuguaglianze/"+location.pathname.split("/").pop()+location.search+location.hash)</script><link rel="canonical" href="https://www.davidruffini.com/disuguaglianze/calcola.html"><meta property="og:url" content="https://www.davidruffini.com/disuguaglianze/calcola.html"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dove ti collochi - Le disuguaglianze economiche in Italia</title><meta name="description" content="Redditi e patrimoni in Italia: calcola la tua posizione, quanto hanno i più ricchi, quanto i più poveri, e dove ti collochi tu."><meta property="og:title" content="Dove ti collochi"><meta property="og:description" content="Redditi e patrimoni in Italia: calcola la tua posizione, quanto hanno i più ricchi, quanto i più poveri, e dove ti collochi tu.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='1' y='11' width='3' height='4' fill='%23111'/><rect x='6' y='9' width='3' height='6' fill='%23111'/><rect x='11' y='1' width='4' height='14' fill='%23008c7a'/></svg>">
+<link rel="stylesheet" href="css/stile.css"></head><body><header class="top"></header>
+<div class="testa"><div class="w"><h1>Dove ti collochi</h1>
+<p>Scrivi quanto guadagni o quanto possiedi e guarda quante persone ti stanno sotto. Il <b>reddito</b> è quello che entra in un anno. Il <b>patrimonio</b> è quello che si possiede, tolti i debiti.</p></div></div>
+<main class="w"><div class="fisso"><div class="interruttore" role="group" aria-label="Cosa guardare"><button data-m="reddito" aria-pressed="true">Reddito</button><button data-m="patrimonio" aria-pressed="false">Patrimonio</button></div></div>
+<section><h2>La tua posizione</h2><p id="tdove"></p>
+<div class="campo"><div><label for="x" id="lx"></label><input id="x" type="text" inputmode="numeric" autocomplete="off"></div></div>
+<input type="range" id="xs" min="0" max="1000" aria-label="Scorri il valore"><p class="risposta" id="rx" aria-live="polite"></p><p class="nota" id="nx"></p></section>
+<section><h2>Quanto serve per entrare fra i più ricchi</h2><p>Sposta il cursore: più vai a destra, più il gruppo si restringe.</p>
+<input type="range" id="ps" aria-label="Quota dei più ricchi"><p class="risposta" id="rp" aria-live="polite"></p><div class="scorri"><table id="tp"></table></div><p class="nota" id="np"></p></section>
+<section><h2>Chi ha cosa</h2><p id="uno"></p><div class="numeri" id="numeri"></div><p class="nota" id="nota0"></p>
+</section>
+<section><h2>Se l'Italia fosse dieci persone con 100 euro</h2><p id="t10"></p><div class="dieci" id="dieci"></div></section>
+<section><h2>La parata di un'ora</h2><p id="tpar"></p>
+<input type="range" id="ms" min="0" max="61" value="30" aria-label="Minuto della parata"><p class="risposta" id="rm" aria-live="polite"></p><div class="graf" id="par"></div><p class="nota">L'idea è dell'economista olandese Jan Pen (1971).</p></section>
+</main><script src="dati/italia.js"></script><script src="js/distribuzione.js"></script><script src="js/comune.js"></script><script src="js/calcola.js"></script></body></html>
