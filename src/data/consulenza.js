@@ -3,6 +3,17 @@
 // kind = etichetta breve per la colonna di destra delle righe
 export const consulenza = [
   {
+    // sito a sé, copiato in dist/disuguaglianze da strumenti/copia-disuguaglianze.mjs
+    url: "https://www.davidruffini.com/disuguaglianze/",
+    area: "dj",
+    client: "Progetto personale",
+    title: "Le disuguaglianze economiche in Italia",
+    dek: "Redditi, patrimoni e povertà in Italia nei dati pubblici, fino al singolo comune: mappe, calcolatori, metodo e storie.",
+    year: "2026",
+    type: "analisi dati, visualizzazione",
+    kind: "sito interattivo",
+  },
+  {
     // dal 2026-12-06 il link porta direttamente al progetto (url vince su to):
     // la pagina di spiegazione /data-journalism/carceri resta nel sito ma non è più linkata
     to: "/data-journalism/carceri",

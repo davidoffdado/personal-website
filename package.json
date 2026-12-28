@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "predeploy": "vite build",
+    "predeploy": "vite build && node strumenti/copia-disuguaglianze.mjs",
     "deploy": "echo www.davidruffini.com > dist/CNAME && gh-pages -d dist"
   },
   "dependencies": {
