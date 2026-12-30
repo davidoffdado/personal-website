@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { articles } from "../data/articles";
 import { casiDi } from "../data/consulenza";
+import { SUBSTACK } from "../data/profilo";
 import Items from "../components/Items";
 import Contact from "../components/Contact";
 
@@ -13,7 +14,10 @@ export default function DataJournalism() {
   return (
     <>
       <p className="lede">Tutti i miei articoli e progetti di data journalism, dal più recente.</p>
-      <p><Link to="/data-journalism/in-evidenza">guarda i lavori in evidenza</Link></p>
+      <p>
+        guarda i <Link to="/data-journalism/in-evidenza">lavori in evidenza</Link> oppure leggi la mia{" "}
+        <a href={SUBSTACK} target="_blank" rel="noopener noreferrer">newsletter</a>
+      </p>
       <h2 className="label">progetti</h2>
       <div className="items">
         {casiDi("dj").map((c) => (
