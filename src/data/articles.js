@@ -1,5 +1,32 @@
 export const articles = [
   {
+  title: "Quanto vale la flat tax al 15% a 100mila euro di incassi: il confronto tra le professioni. La nostra simulazione",
+  dek: "",
+  role: "Data Journalist",
+  year: 2026,
+  tags: ["Il Sole 24 Ore", "23.12.2026"],
+  url: "https://www.infodata.ilsole24ore.com/2026/12/23/quanto-vale-la-flat-tax-al-15-a-100mila-euro-di-incassi-il-confronto-tra-le-professioni-la-nostra-simulazione/",
+  cover: ""
+  },
+  {
+  title: "Quanto costa andare al lavoro? In Italia il pendolarismo vale 72 miliardi di euro l’anno",
+  dek: "",
+  role: "Data Journalist",
+  year: 2026,
+  tags: ["Il Sole 24 Ore", "17.12.2026"],
+  url: "https://www.infodata.ilsole24ore.com/2026/12/17/quanto-costa-andare-al-lavoro-in-italia-il-pendolarismo-vale-72-miliardi-di-euro-lanno/",
+  cover: ""
+  },
+  {
+  title: "Come l’Onu misura il rapporto tra paesi e natura (e perché basta togliere un dato per stravolgere la classifica)",
+  dek: "",
+  role: "Data Journalist",
+  year: 2026,
+  tags: ["Il Sole 24 Ore", "11.12.2026"],
+  url: "https://www.infodata.ilsole24ore.com/2026/12/11/come-lonu-misura-il-rapporto-tra-paesi-e-natura-e-perche-basta-togliere-un-dato-per-stravolgere-la-classifica/",
+  cover: ""
+  },
+  {
   title: "Prevedere il dissesto dei Comuni? Così gli algoritmi (e i dati giornalieri di cassa) battono i vecchi bilanci",
   dek: "",
   role: "Data Journalist",
