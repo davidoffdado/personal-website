@@ -1,0 +1,99 @@
+﻿LE DISUGUAGLIANZE ECONOMICHE IN ITALIA - DATI
+Citare la fonte originale e: Le disuguaglianze economiche in Italia, elaborazione di David Ruffini, davidruffini.com/disuguaglianze
+CSV separati da virgola, decimali con il punto, UTF-8.
+
+== REDDITO ==
+
+redditi_comuni_2024.csv
+  Redditi dei comuni, 2024. Contribuenti, media, mediana, percentili, Gini e quote per comune. Fonte: MEF.
+  Colonne: pro_com,comune,provincia,regione,anno,contribuenti,reddito_medio,reddito_mediano,gini,p25,p90,p99,quota_50_piu_povero,quota_10_piu_ricco,quota_1_piu_ricco
+
+redditi_comuni_2000_oggi.csv.gz
+  Redditi dei comuni, dal 2000. Gli stessi indicatori, tutti gli anni in un file. Fonte: MEF.
+  Colonne: pro_com,comune,provincia,regione,anno,contribuenti,reddito_medio,reddito_mediano,gini,p25,p90,p99,quota_50_piu_povero,quota_10_piu_ricco,quota_1_piu_ricco
+
+redditi_comuni_fasce_2024.csv
+  Contribuenti per fascia di reddito, comune per comune, 2024. Le otto fasce su cui si basano mappe e stime. Il MEF nasconde le fasce con pochissime persone: quei valori sono ricostruiti dai totali del comune, per questo alcuni hanno decimali. Fonte: MEF.
+  Colonne: pro_com,comune,provincia,contribuenti_zero_o_meno,contribuenti_0_10mila,contribuenti_10_15mila,contribuenti_15_26mila,contribuenti_26_55mila,contribuenti_55_75mila,contribuenti_75_120mila,contribuenti_oltre_120mila,reddito_migliaia_euro_0_10mila,reddito_migliaia_euro_10_15mila,reddito_migliaia_euro_15_26mila,reddito_migliaia_euro_26_55mila,reddito_migliaia_euro_55_75mila,reddito_migliaia_euro_75_120mila,reddito_migliaia_euro_oltre_120mila
+
+redditi_italia_regioni_province.csv
+  Redditi di province, regioni e Italia, dal 2000. Gli stessi indicatori per territori più grandi. Fonte: MEF.
+  Colonne: livello,territorio,anno,contribuenti,reddito_medio,reddito_mediano,gini,p25,p90,p99,quota_50_piu_povero,quota_10_piu_ricco,quota_1_piu_ricco
+
+redditi_donne_uomini.csv
+  Redditi di donne e uomini, dal 2016. Media, mediana, percentili, Gini e quote. Fonte: MEF.
+  Colonne: sesso,anno,contribuenti,reddito_medio,reddito_mediano,gini,p25,p90,p99,quota_50_piu_povero,quota_10_piu_ricco,quota_1_piu_ricco
+
+donne_per_fascia_reddito_2024.csv
+  Donne ogni 100 contribuenti, per fascia di reddito, 2024. Dagli zero ai 300 mila euro e oltre. Fonte: MEF.
+  Colonne: fascia_reddito,donne_ogni_100_contribuenti
+
+redditi_eta.csv
+  Redditi per età, dal 2016. Quattro classi di età, manca il 2017. Fonte: MEF.
+  Colonne: eta,anno,contribuenti,reddito_medio,reddito_mediano,gini,p25,p90,p99,quota_50_piu_povero,quota_10_piu_ricco,quota_1_piu_ricco
+
+istat_regioni.csv
+  Reddito netto delle famiglie e Gini, per regione, dal 2003. Media, mediana e Gini. Fonte: Istat.
+  Colonne: luogo,anno,gini,media,mediana
+
+istat_reddito_famiglie_caratteristiche_2024.csv
+  Reddito netto delle famiglie per età, studio e sesso, 2024. Mediana, secondo chi guadagna di più in famiglia. Fonte: Istat.
+  Colonne: caratteristica_principale_percettore,gruppo,reddito_netto_mediano_famiglia
+
+== PATRIMONIO ==
+
+bce_sintesi_trimestrale.csv
+  Patrimonio delle famiglie nel tempo, dal 2010. Media, mediana, Gini e quote, per trimestre. Fonte: BCE e Banca d'Italia.
+  Colonne: trimestre,gini,patrimonio_medio_euro,patrimonio_mediano_euro,quota_10_piu_ricco,quota_5_piu_ricco,quota_50_piu_povero
+
+bce_patrimonio_decimi.csv
+  Come si divide il patrimonio fra dieci gruppi. Ultimo trimestre; i valori dei primi quattro decimi sono ripartiti a metà nei quinti. Fonte: BCE e Banca d'Italia.
+  Colonne: decimo,quota_percentuale_patrimonio_netto,trimestre
+
+bce_composizione_patrimonio.csv
+  Di cosa è fatto il patrimonio e chi possiede cosa, dal 2009. Case, conti, titoli, aziende e debiti per gruppo di famiglie. Fonte: BCE e Banca d'Italia.
+  Colonne: bene,gruppo,trimestre,milioni_euro,codice_bce
+
+bce_patrimonio_lavoro_casa.csv
+  Patrimonio medio per lavoro e per casa. Ultimo trimestre. Fonte: BCE e Banca d'Italia.
+  Colonne: caratteristica,gruppo,patrimonio_medio_euro,trimestre
+
+bce_patrimonio_netto.csv
+  Patrimonio netto, serie complete con i codici BCE. Per chi vuole tutti i gruppi e tutte le unità di misura. Fonte: BCE e Banca d'Italia.
+  Colonne: strumento,voce,gruppo,unita,trim,valore
+
+shiw_patrimonio_eta.csv
+  Patrimonio mediano per età, dal 1991. Con intervalli di incertezza. Fonte: Banca d'Italia.
+  Colonne: eta,anno,famiglie_intervistate,patrimonio_mediano_euro_2022,intervallo_basso,intervallo_alto
+
+shiw_patrimonio_aree.csv
+  Patrimonio per area geografica, dal 1991. Con intervalli di incertezza. Fonte: Banca d'Italia.
+  Colonne: anno,n,indice,valore,basso,alto,luogo
+
+shiw_patrimonio_regioni.csv
+  Patrimonio per regione, 2020-2022. Con intervalli di incertezza. Fonte: Banca d'Italia.
+  Colonne: cod,n,indice,valore,basso,alto,luogo
+
+== POVERTÀ ==
+
+poverta_serie.csv
+  Povertà assoluta e relativa, dal 2014. Persone, famiglie, minori, anziani e aree. Fonte: Istat.
+  Colonne: misura,chi,anno,percentuale
+
+poverta_gruppi.csv
+  Povertà assoluta per gruppo, 2025. Età, cittadinanza, figli, lavoro, titolo di studio. Fonte: Istat.
+  Colonne: caratteristica,gruppo,unita,poverta_assoluta_percentuale,anno
+
+poverta_regioni.csv
+  Povertà relativa e rischio di povertà, per regione. Le due misure disponibili per regione. Fonte: Istat ed Eurostat.
+  Colonne: regione,poverta_relativa_persone_2025,rischio_poverta_eurostat_2025
+
+poverta_soglie_relative.csv
+  Soglie di povertà relativa, 2025. Per numero di componenti. Fonte: Istat.
+  Colonne: componenti_famiglia,spesa_mensile_soglia_euro,anno
+
+== PER TUTTI I TEMI ==
+
+prezzi_ipca.csv
+  Indice dei prezzi. Usato per togliere l'inflazione dai redditi. Fonte: Eurostat.
+  Colonne: anno,indice_ipca

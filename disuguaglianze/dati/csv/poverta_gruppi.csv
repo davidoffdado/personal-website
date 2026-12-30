@@ -1,0 +1,19 @@
+﻿caratteristica,gruppo,unita,poverta_assoluta_percentuale,anno
+età,fino a 17 anni,persone,12.5,2025
+età,18-34 anni,persone,12.1,2025
+età,35-64 anni,persone,8.9,2025
+età,65 anni e oltre,persone,6.1,2025
+cittadinanza,tutti italiani,famiglie,5.9,2025
+cittadinanza,italiani e stranieri,famiglie,20.1,2025
+cittadinanza,tutti stranieri,famiglie,29.4,2025
+figli,un figlio minore,famiglie,9.8,2025
+figli,due figli minori,famiglie,10.4,2025
+figli,tre o più figli minori,famiglie,20.4,2025
+figli,genitore solo,famiglie,11.5,2025
+lavoro,"dirigente, quadro o impiegato",famiglie,3.6,2025
+lavoro,pensionato,famiglie,5.2,2025
+lavoro,operaio,famiglie,14.3,2025
+lavoro,in cerca di lavoro,famiglie,20.7,2025
+titolo di studio,elementare o nessun titolo,famiglie,12.3,2025
+titolo di studio,licenza media,famiglie,11.9,2025
+titolo di studio,diploma o laurea,famiglie,4.4,2025
