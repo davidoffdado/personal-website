@@ -10,5 +10,7 @@ export const TEMI =
 
 export const CV = "https://drive.google.com/file/d/1vNtAIv2O_r0Xsiw0KSw2aWvwWDvdc7AP/view?usp=sharing";
 export const LINKEDIN = "https://www.linkedin.com/in/david-ruffini-56a5a1161/";
+export const SUBSTACK = "https://davidruffini1.substack.com/";
+export const INSTAGRAM = "https://www.instagram.com/david_ruffini/";
 export const GIJN = "https://gijn.org/stories/europes-deadly-heatwave-middle-east-ceasefires/";
 export const CARCERI = "https://www.davidruffini.com/stato-delle-carceri/";

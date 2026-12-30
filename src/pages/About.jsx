@@ -1,4 +1,4 @@
-import { CV, LINKEDIN, GIJN, CARCERI } from "../data/profilo";
+import { CV, GIJN, CARCERI } from "../data/profilo";
 
 // percorso della foto nella cartella public/, es. "/foto.jpg"; con null non appare
 const PHOTO = "/david.jpg";
@@ -37,7 +37,7 @@ export default function About() {
         Fuori dal lavoro mi trovi a fare calisthenics o muay thai, a leggere, a guardare un film o a cucinare.
       </p>
       <p>
-        <a href={CV} {...ext}>curriculum</a> · <a href={LINKEDIN} {...ext}>linkedin</a>
+        <a href={CV} {...ext}>curriculum</a>
       </p>
       {/* per rimettere i loghi:
       <h2 className="label">collaborazioni</h2>
