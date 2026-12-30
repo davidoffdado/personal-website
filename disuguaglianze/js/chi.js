@@ -34,5 +34,19 @@ $('#n5').textContent = `Patrimonio: BCE e Banca d'Italia. Sono medie, tirate in 
 ricarica(() => { g1(); g2(); });
 /* mosaico: larghezza = quanto possiede in tutto il gruppo (prima dei debiti), altezza = di cosa è fatto */
 { const b5 = ult(I.bce.b50), t = ult(I.bce.top10), lordo = [b5, 100 - b5 - t, t].map((v, i) => v / (1 - C.debiti[i] / 100)), tot = lordo.reduce((x, y) => x + y, 0), COL = { casa: B2, depositi: '#d8a93a', aziende: B1, investimenti: B3, assicurazioni: '#7c8784' }, br = { casa: 'case', depositi: 'conti', aziende: 'aziende', investimenti: 'investimenti', assicurazioni: 'polizze e altro' }, nomi = ['metà più povera', 'dal 50 al 90%', '10% più ricco'];
-  $('#mo').innerHTML = lordo.map((w, i) => `<div style="flex:${w} 0 0">${V.map(([k, n]) => `<i style="flex:0 1 ${C[k][i]}%;background:${COL[k]}${k === 'depositi' ? ';color:#16211f' : ''}${C[k][i] < 7 ? ';padding:0' : ''}" title="${n}: ${num(C[k][i], 0)}%">${C[k][i] >= 7 ? `<b>${num(C[k][i], 0)}%</b>${i ? n : br[k]}` : ''}</i>`).join('')}</div>`).join('');
+  const mo = $('#mo');
+  mo.innerHTML = lordo.map((w, i) => `<div style="flex:${w} 0 0">${V.map(([k, n]) => `<i tabindex="0" role="img" data-k="${k}" data-g="${i}" aria-label="${n}, ${nomi[i]}: ${num(C[k][i], 0)}%" style="flex:0 1 ${C[k][i]}%;--c:${COL[k]}${k === 'depositi' ? ';color:#16211f' : ''}"><span></span></i>`).join('')}</div>`).join('') + '<div class="tip"></div>';
+  const tip = $('.tip', mo), box = [...mo.querySelectorAll('i')], nome = Object.fromEntries(V);
+  /* etichetta solo dove ci sta intera: su due righe, poi su una, poi col nome breve, altrimenti niente (resta il riquadro al passaggio) */
+  const etichette = () => box.forEach(e => { const s = e.firstChild, k = e.dataset.k, p = `<b>${num(C[k][e.dataset.g], 0)}%</b>`;
+    const sta = [[nome[k], ''], [nome[k], 'una'], [br[k], ''], [br[k], 'una']].some(([n, c]) => { s.className = c; s.innerHTML = `${p} ${n}`; return s.offsetHeight <= e.clientHeight && s.offsetWidth <= e.clientWidth; }); if (!sta) s.innerHTML = ''; });
+  const spegni = () => { mo.classList.remove('attivo'); box.forEach(e => e.classList.remove('su')); tip.style.display = 'none'; };
+  const accendi = (e, ev) => { const { k, g } = e.dataset; if (!e.classList.contains('su')) { spegni(); mo.classList.add('attivo'); e.classList.add('su'); tip.innerHTML = `<b>${nome[k]}</b><br>${num(C[k][g], C[k][g] < 10 ? 1 : 0)}% di quello che possiede<br>${g === '1' ? 'chi sta dal 50 al 90%' : g === '0' ? 'la metà più povera' : 'il 10% più ricco'}`; tip.style.display = 'block'; }
+    const r = mo.getBoundingClientRect(), q = e.getBoundingClientRect(), x = (ev ? ev.clientX : q.left + q.width / 2) - r.left, y = (ev ? ev.clientY : q.top) - r.top, h = tip.offsetHeight;
+    tip.style.left = Math.max(0, Math.min(x + 14, r.width - tip.offsetWidth)) + 'px'; tip.style.top = (y - h - 14 < 0 ? y + 18 : y - h - 14) + 'px'; };
+  mo.onpointermove = mo.onpointerdown = ev => { const e = ev.target.closest('i'); if (e) accendi(e, ev); };
+  mo.onpointerleave = ev => { if (ev.pointerType === 'mouse') spegni(); };
+  mo.addEventListener('focusin', ev => { if (ev.target.matches('i:focus-visible')) accendi(ev.target); }); mo.addEventListener('focusout', spegni);
+  document.addEventListener('pointerdown', ev => { if (!mo.contains(ev.target)) spegni(); }); document.addEventListener('keydown', ev => { if (ev.key === 'Escape') spegni(); });
+  ricarica(etichette);
   $('#pm').innerHTML = lordo.map((w, i) => `<div style="flex:${w} 0 0"><b>${nomi[i]}</b><br>${num(100 * w / tot, 0)}% di quello che si possiede</div>`).join(''); }
