@@ -35,7 +35,7 @@ function tutto() { const m = M[mod], D = m.D, d = m.dec; document.body.className
   { const b5 = 100 * D.L(.5), t10 = 100 * (1 - D.L(.9)), pz = (v, n, q) => `<div${q ? ' class="q"' : ''} style="flex:0 1 ${v}%" title="${n}: ${perc(v, 0)}"><b>${perc(v, 0)}</b><span>${n}</span></div>`; $('#numeri').innerHTML = pz(b5, 'metà più povera', 1) + pz(100 - b5 - t10, 'dal 50 al 90%', 1) + pz(t10, '10% più ricco'); $('#uno').innerHTML = `L'1% più ricco da solo ha ${art('il', perc(m.top1, 0), gr)} ${cosa}${mod === 'patrimonio' ? ' (2016)' : ''}.`; }
   $('#nota0').textContent = m.n0;
   $('#t10').innerHTML = `Mettiamo in fila ${mod === 'reddito' ? 'i contribuenti dal più povero al più ricco, dividiamoli' : 'le famiglie dalla più povera alla più ricca, dividiamole'} in dieci gruppi uguali e facciamo finta che ogni gruppo sia una persona. In una società perfettamente uguale avrebbero 10 euro a testa. In Italia la più ricca ne ha <b>${Math.round(d[9])}</b>, le cinque più povere insieme <b>${Math.round(100 * D.L(.5))}</b>.`;
-  $('#dieci').innerHTML = d.map((v, i) => `<div class="p"><div class="mon">${'<i></i>'.repeat(Math.round(v))}</div><b>${v < 1 ? num(v, 1) : num(v)} €</b><div class="omino">${i + 1}ª</div></div>`).join('');
+  $('#dieci-persone').innerHTML = d.map((v, i) => `<div class="p"><div class="mon">${'<i></i>'.repeat(Math.round(v))}</div><b>${v < 1 ? num(v, 1) : num(v)} €</b><div class="omino">${i + 1}ª</div></div>`).join('');
   $('#tdove').textContent = m.dove; $('#lx').textContent = m.lx; $('#nx').textContent = m.nx; $('#np').textContent = m.np;
   $('#x').value = mig(m.x0); $('#xs').value = aCur(m.x0, m.xmax); dove(m.x0);
   const ps = $('#ps'); ps.min = 0; ps.max = 1000; ps.value = mod === 'reddito' ? 259 : 699; muoviP();
